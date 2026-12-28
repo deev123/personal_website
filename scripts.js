@@ -28,3 +28,5 @@ function toggleHamburgerMenu()
     hamburgerMenu.classList.toggle("hamburger-page-links-show");
 
 }
+
+document.getElementById("hamburger-icon").addEventListener("click", toggleHamburgerMenu);
