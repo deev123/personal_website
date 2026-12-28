@@ -12,6 +12,8 @@
   },
   "devDependencies": {
     "gh-pages": "^6.3.0",
-    "vite": "^7.3.8"
+    "markdown-it": "^15.2.2",
+    "vite": "^7.3.8",
+    "yaml": "^2.9.1"
   }
 }
