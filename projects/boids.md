@@ -1,8 +1,6 @@
 ---
 title: GPU And CPU Parallel Boid Simulations
-order: 7
 image: Parallel_boid_sim_thumbnail.jpg
-id: card-boids
 technologies:
   - OpenGL
   - CUDA

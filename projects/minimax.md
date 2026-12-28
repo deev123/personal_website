@@ -1,8 +1,6 @@
 ---
 title: Minimax 4-in-a-row Bot
-order: 8
 image: Minimax_thumbnail.jpg
-id: card-minimax
 footerTitle: Minimax 4 In A Row Bot
 technologies:
   - HTML

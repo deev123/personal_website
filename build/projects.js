@@ -24,12 +24,13 @@ function loadProject(file) {
 
     // Turn the YAML into a JavaScript object and flag missing data before rendering.
     const project = parse(match[1]);
-    const { title, image, order, technologies } = project ?? {};
-    if (!title || !image || !Number.isFinite(order) || !Array.isArray(technologies)) {
-        throw new Error(`${file}: expected title, image, order and technologies`);
+    const { title, image, video, technologies } = project ?? {};
+    if (!title || Boolean(image) === Boolean(video) || !Array.isArray(technologies)) {
+        throw new Error(`${file}: expected title, either image or video, and technologies`);
     }
-    if (!existsSync(resolve('images', image))) {
-        throw new Error(`${file}: missing images/${image}`);
+    const media = image || video;
+    if (!existsSync(resolve('media', media))) {
+        throw new Error(`${file}: missing media/${media}`);
     }
 
     return {
@@ -43,10 +44,13 @@ function loadProject(file) {
 
 // Escape plain text from YAML so characters like < and & display literally.
 // The description is already HTML, so insert it directly to preserve links and spans.
-function renderCard({ id, title, image, description, technologies }) {
+function renderCard({ id, title, image, video, description, technologies }) {
+    const thumbnail = video
+        ? `<video src="/media/${escape(video)}" aria-label="${escape(title)}" autoplay muted loop playsinline></video>`
+        : `<img src="/media/${escape(image)}" alt="${escape(title)}">`;
     return `<article class="project-card" id="${escape(id)}">
     <div class="project-thumbnail">
-      <img src="/images/${escape(image)}" alt="${escape(title)}">
+      ${thumbnail}
     </div>
     <div class="project-info">
       <h3>${escape(title)}</h3>
@@ -65,10 +69,16 @@ function renderLink({ id, title, footerTitle = title, footerHref = '#' + id }) {
 }
 
 export function renderProjects(html) {
+    // Unlisted projects appear last, in filename order.
+    const order = readFileSync(resolve(projectsDir, 'order.txt'), 'utf8').trim().split(/\s+/);
+    const rank = file => {
+        const index = order.indexOf(file);
+        return index === -1 ? order.length : index;
+    };
     const projects = readdirSync(projectsDir)
         .filter(file => file.endsWith('.md'))
-        .map(loadProject)
-        .sort((a, b) => a.order - b.order);
+        .sort((a, b) => rank(a) - rank(b))
+        .map(loadProject);
     // Render the same sorted list twice to keep cards and footer links in sync.
     return html
         .replace('<!-- PROJECT_CARDS -->', () => projects.map(renderCard).join('\n  '))

@@ -1,8 +1,6 @@
 ---
 title: Prototype Medical Volume Segmentation Tool
-order: 5
 image: HSP_thumbnail.jpg
-id: card-hsp
 technologies:
   - HTML
   - JavaScript

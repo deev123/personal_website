@@ -8,7 +8,7 @@ export default defineConfig({
         // Vite calls this hook when serving index.html in development and when
         // building dist/index.html. The source index.html keeps its placeholders.
         transformIndexHtml: {
-            // Run early so Vite can find the generated <img> tags, copy the images
+            // Run early so Vite can find the generated media tags, copy the files
             // into dist/assets and rewrite their URLs during the production build.
             order: 'pre',
             handler: renderProjects
@@ -18,7 +18,7 @@ export default defineConfig({
         // request runs transformIndexHtml again with the updated files.
         configureServer(server) {
             server.watcher.on('all', (event, file) => {
-                if (dirname(file) === projectsDir && file.endsWith('.md')) {
+                if (dirname(file) === projectsDir && (file.endsWith('.md') || file.endsWith('order.txt'))) {
                     server.ws.send({ type: 'full-reload' });
                 }
             });

@@ -1,8 +1,6 @@
 ---
 title: Triple MNIST CNN
-order: 6
 image: Triple_MNIST_thumbnail.jpg
-id: card-mnist
 technologies:
   - Google Colab
   - Deep Learning

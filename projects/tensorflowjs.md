@@ -1,8 +1,6 @@
 ---
 title: AI Image Fitter
-order: 3
 image: JS_image_fitter_thumbnail.jpg
-id: card-tensorflowjs
 technologies:
   - Machine Learning
   - TensorFlow.js

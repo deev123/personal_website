@@ -1,6 +1,5 @@
 ---
 title: This Website!
-order: 10
 image: This-site.jpg
 footerTitle: This Site
 footerHref: /index.html

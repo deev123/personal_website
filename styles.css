@@ -115,7 +115,8 @@ h2 { font-size: 38px; }
     border-bottom: 1px solid var(--line);
 }
 .project-card:last-child { border: none; }
-.project-thumbnail img { display: block; width: 100%; border-radius: 12px; }
+.project-thumbnail { align-self: center; }
+.project-thumbnail :is(img, video) { display: block; width: 100%; border-radius: 12px; }
 h3 { font-size: 29px; }
 .project-info { min-width: 0; overflow-wrap: anywhere; }
 .project-info p { font-size: 17px; }

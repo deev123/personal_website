@@ -1,8 +1,6 @@
 ---
 title: Root Runner - Game Jam
-order: 4
 image: Root_runner_thumbnail.jpg
-id: card-root-runner
 technologies:
   - Unity
   - C#

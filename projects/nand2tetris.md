@@ -1,8 +1,6 @@
 ---
 title: Nand2Tetris
-order: 9
 image: Nand2tetris_thumbnail.jpg
-id: card-nand2tetris
 technologies:
   - C#
   - Compilers and Assemblers

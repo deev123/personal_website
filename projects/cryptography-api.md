@@ -1,8 +1,6 @@
 ---
 title: RESTful Cryptography and Authentication API
-order: 2
 image: Cryptography_api.jpg
-id: card-cryptography-api
 technologies:
   - C#
   - ASP.NET Web API
