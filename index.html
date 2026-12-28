@@ -2,158 +2,64 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1" />
-  <title>David Cain</title>
-  <link rel="icon" type="image/x-icon" href="images/icon.png">
-  <link href="styles.css" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>David Cain | Computer Science Portfolio</title>
+  <link rel="icon" href="images/icon.png">
+  <link href="styles.css" rel="stylesheet">
 </head>
-
-
-
-<body>
-
-<header>
-<div id="header-content" class="header-content">
-  
-  <a class="header-name" href="index.html">David Cain</a>
-  <div class="header-right-side">
-    <nav id="header-page-links">
-    <a href="#projects">Projects</a>
-    <a href="https://www.linkedin.com/in/david-cain-811a81259">Contact</a>
-    <a href="CV David Cain 2026 redacted.pdf">CV</a>
-    </nav>
-    <div id="hamburger-icon" class="hamburger-icon">
-      <span></span>
-      <span></span>
-      <span></span>
-    </div>
-  </div>
-</div> 
-  
-  <div id="hamburger-menu" class="hamburger-menu">
-    <nav id="hamburger-page-links" class="hamburger-page-links">
-      <a href="#projects">Projects</a>
-      <a href="https://www.linkedin.com/in/david-cain-811a81259">Contact</a>
-      <a href="CV David Cain 2026 redacted.pdf">CV</a>
-    </nav>
-  </div>
-</header>
-
-
-
-
-<div style="height:110px; background-color:none;"></div>
-
-
-
-<div class="center">
-
-<div class="profile-card">
-
-  <div class="profile-card-about-info">
-    <h1>Hello</h1>
-    <p>My name is David. I am a BSc Computer Science Graduate with 1 year of industry experience as a test automation engineer.
-    </p>
-    <div class="chips">
-      <a class="square-button" href="https://www.linkedin.com/in/david-cain-811a81259">Contact</a>
-      <a class="square-button" href="CV David Cain 2026 redacted.pdf">CV</a>
-      <!-- <img src="images/LinkedIn_logo.png" style="width: 40px; vertical-align: middle;"/> -->
-    </div>
-    <p>This site is a portfolio of some of my projects.</p>
-    <p>I love learning new things, and I often use little projects to teach myself something new, whether embedded 
-      programming, AI, or a new language. I hope you find these projects as interesting as I do.
-    </p>
-  </div>
-  
-  <div class="profile-card-picture">
-  </div>
-
-</div>
-</div>
-
-
-
-
-
-<section id="projects">
-  
-<h1 class="section-title"><span>Projects</span></h1>
-
-
-<div class="projects">
-  <!-- PROJECT_CARDS -->
-  
-</div>
-</section>
-
-
-
-
-
-<div class="footer">
-  
-  <div class="footer-content">
-
-    <div class="footer-left-side">
-      <div class="footer-column">
-        <h3>Projects</h3>
-        <nav>
-          <!-- PROJECT_LINKS -->
-        </nav>
-      </div>
-      <div class="footer-column">
-      <!-- <h3>Other</h3> --><br/>
-        <nav>
-          <a href="https://www.linkedin.com/in/david-cain-811a81259">LinkedIn</a>
-          <a href="CV David Cain 2026 redacted.pdf">CV</a>
-        </nav>
-      </div>
-      <!-- <div class="footer-column">
-        <h3>Title for these links</h3>
-        <nav>
-          <a href="index.html">Link</a>
-          <a href="index.html">Link</a>
-          <a href="index.html">Link</a>
-          <a href="index.html">Link</a>
-          <a href="index.html">Link</a>
-          <a href="index.html">Link</a>
-        </nav>
-      </div>
-      <div class="footer-column">
-        <h3>Title for these links</h3>
-        <nav>
-          <a href="index.html">Link</a>
-          <a href="index.html">Link</a>
-          <a href="index.html">Link</a>
-          <a href="index.html">Link</a>
-          <a href="index.html">Link</a>
-        </nav>
-      </div>
-    </div> -->
-
-    <div class="footer-right-side">
-      <nav class="footer-column footer-contact-info">
-        <p>David Cain</p>
-        <p>BSc (Hons) Computer Science<p>
-        <p>2026</p>
+<body id="top">
+  <header>
+    <div id="header-content" class="wrap">
+      <a class="name" href="#top">David Cain</a>
+      <button id="hamburger-icon" aria-label="Menu" aria-controls="hamburger-menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="hamburger-menu" aria-label="Main">
+        <a href="#projects">Projects</a>
+        <a href="https://www.linkedin.com/in/david-cain-811a81259">Contact</a>
+        <a href="CV David Cain 2026 redacted.pdf">View CV (PDF)</a>
       </nav>
     </div>
+  </header>
+  <div class="header-spacer" aria-hidden="true"></div>
 
-  </div>
-</div>
-<div class="divider"></div>
-<div class="footer-content">
-  <nav class="footer-content-very-bottom">
-    <p>© 2026 David Cain</p>
-  </nav>
-</div>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="hello">
+      <div>
+        <h1 id="hello">Hi, I’m <span>David.</span></h1>
+        <p>My name is David. I am a BSc Computer Science Graduate with 1 year of industry experience as a test automation engineer.</p>
+        <p>This site is a portfolio of some of my projects.</p>
+        <p>I love learning new things, and I often use little projects to teach myself something new, whether embedded programming, AI, or a new language. I hope you find these projects as interesting as I do.</p>
+        <div class="actions">
+          <a href="https://www.linkedin.com/in/david-cain-811a81259">LinkedIn</a>
+          <a href="CV David Cain 2026 redacted.pdf" download>Download CV (PDF)</a>
+        </div>
+      </div>
+      <img src="images/profile_pic.jpeg" alt="David Cain">
+    </section>
 
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="projects">
+        <!-- PROJECT_CARDS -->
+      </div>
+    </section>
+  </main>
 
-
-
-<script type="module" src="./scripts.js"></script>
+  <footer>
+    <div class="wrap">
+      <h2>Project index</h2>
+      <nav aria-label="Project index">
+        <!-- PROJECT_LINKS -->
+      </nav>
+      <div class="credits">
+        <span>© 2026 David Cain · BSc (Hons) Computer Science</span>
+        <a href="https://www.linkedin.com/in/david-cain-811a81259">LinkedIn</a>
+        <a href="CV David Cain 2026 redacted.pdf" download>Download CV (PDF)</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+  <script type="module" src="./scripts.js"></script>
 </body>
-
-
-
 </html>

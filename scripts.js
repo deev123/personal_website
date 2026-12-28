@@ -1,32 +1,26 @@
-window.onscroll = function ()
-{
-    let winScroll = document.body.scrollTop || document.documentElement.scrollTop,
-        height = document.documentElement.scrollHeight - document.documentElement.clientHeight,
-        scrolled = (winScroll / height) * 100;
-    
+const header = document.getElementById('header-content');
+const button = document.getElementById('hamburger-icon');
 
-        if(winScroll > 100)
-        {
-            document.getElementById("header-content").classList.add("header-content-thin");
-            document.getElementById("hamburger-icon").classList.add("hamburger-icon-thin");
-        }
-        else if(winScroll < 100)
-        {
-            document.getElementById("header-content").classList.remove("header-content-thin");
-            document.getElementById("hamburger-icon").classList.remove("hamburger-icon-thin");
-        } 
-       
-    const hamburgerMenu = document.getElementById("hamburger-menu");
-    hamburgerMenu.classList.remove("hamburger-page-links-show");
-};
-
-
-function toggleHamburgerMenu()
-{
-
-    const hamburgerMenu = document.getElementById("hamburger-menu");
-    hamburgerMenu.classList.toggle("hamburger-page-links-show");
-
+function setMenu(open) {
+    if (open) header.classList.add('menu-used');
+    button.setAttribute('aria-expanded', String(open));
 }
 
-document.getElementById("hamburger-icon").addEventListener("click", toggleHamburgerMenu);
+button.addEventListener('click', () => setMenu(button.getAttribute('aria-expanded') !== 'true'));
+document.addEventListener('click', event => {
+    if (!button.contains(event.target)) setMenu(false);
+});
+document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && button.getAttribute('aria-expanded') === 'true') {
+        setMenu(false);
+        button.focus();
+    }
+});
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 100) header.classList.add('compact');
+    if (window.scrollY < 80) header.classList.remove('compact');
+    setMenu(false);
+}, { passive: true });
+
+// Only hide the inline navigation once the menu controls are ready.
+header.classList.add('menu-ready');
