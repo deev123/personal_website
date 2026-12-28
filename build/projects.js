@@ -46,7 +46,7 @@ function loadProject(file) {
 // The description is already HTML, so insert it directly to preserve links and spans.
 function renderCard({ id, title, image, video, description, technologies }) {
     const thumbnail = video
-        ? `<video src="/media/${escape(video)}" aria-label="${escape(title)}" autoplay muted loop playsinline></video>`
+        ? `<video src="/media/${escape(video)}" aria-label="${escape(title)}" preload="metadata" muted controls playsinline></video>`
         : `<img src="/media/${escape(image)}" alt="${escape(title)}">`;
     return `<article class="project-card" id="${escape(id)}">
     <div class="project-thumbnail">
