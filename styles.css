@@ -44,7 +44,7 @@ body {
 .wrap { width: min(1060px, 88%); margin: auto; }
 a { text-decoration: none; color: inherit; }
 a:where(:not(.name)) { color: var(--highlight); font-weight: 600; }
-a:hover { color: var(--link-hover); }
+a[href]:hover { color: var(--link-hover); }
 .keyword { color: var(--keyword); }
 h1 span { color: var(--highlight); }
 :focus-visible { outline: 2px solid var(--highlight); outline-offset: 5px; }
@@ -60,7 +60,7 @@ header {
     background: var(--background);
     border-bottom: 1px solid var(--line);
 }
-#header-content, header nav, .actions, .credits {
+#header-content, header nav, .credits {
     display: flex;
     align-items: center;
     gap: 32px;
@@ -86,7 +86,6 @@ body { --header-height: 78px; }
 .intro img { width: 29%; aspect-ratio: 1; object-fit: cover; border-radius: 50%; }
 h1 { font-size: clamp(52px, 5.6vw, 76px); letter-spacing: -.05em; }
 .intro p { font-size: 19px; max-width: 55ch; margin: 16px 0 0; }
-.actions { margin-top: 28px; font-weight: 550; gap: 26px; }
 a[href^="https://"]::after, a[download]::after {
     content: "↗";
     display: inline-block;
@@ -148,7 +147,6 @@ footer nav a { display: block; padding: 4px 0; break-inside: avoid; }
     h1 { font-size: clamp(38px, 12vw, 56px); }
     .intro p { text-wrap: balance; }
     .intro p, .project-info p { font-size: 16px; }
-    .actions { justify-content: center; gap: 18px; font-size: 15px; flex-wrap: wrap; }
     h2 { font-size: 32px; }
     h3 { font-size: 25px; }
     .project-card { grid-template-columns: 1fr; gap: 24px; padding: 32px 0; }
