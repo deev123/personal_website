@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>David Cain | Portfolio</title>
+  <link rel="icon" href="/assets/icon-CTSuaL7v.png">
+  <script type="module" crossorigin src="/assets/index-4bRTqt5s.js"></script>
+  <link rel="stylesheet" crossorigin href="/assets/index-CNIDQMiY.css">
+</head>
+<body id="top">
+  <header>
+    <div id="header-content" class="wrap">
+      <a class="name" href="#top">David Cain</a>
+      <button id="hamburger-icon" aria-label="Menu" aria-controls="hamburger-menu" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav id="hamburger-menu" aria-label="Main">
+        <a href="#projects">Projects</a>
+        <a href="https://www.linkedin.com/in/david-cain-811a81259">Contact</a>
+        <a>View CV (PDF)</a>
+      </nav>
+    </div>
+  </header>
+  <div class="header-spacer" aria-hidden="true"></div>
+
+  <main class="wrap">
+    <section class="intro" aria-labelledby="hello">
+      <div>
+        <h1 id="hello">Hi, I’m <span>David.</span></h1>
+        <p>I’m an embedded software systems engineer with nearly two years of industry experience.</p>
+        <p>This site is a portfolio of some of my projects.</p>
+        <p>I love learning new things, and I often use little projects to teach myself something new, whether embedded programming, AI, or a new language. I hope you find these projects as interesting as I do.</p>
+      </div>
+      <img src="/assets/profile_pic-IcJ9hpys.jpeg" alt="David Cain">
+    </section>
+
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="projects">
+        <article class="project-card" id="card-ov7670">
+    <div class="project-thumbnail"><img src="/assets/OV7670_project_thumbnail-BBtSIQ-e.jpg" alt="OV7670 Powered Camera And Web Interface"></div>
+    <div class="project-info">
+      <h3>OV7670 Powered Camera And Web Interface</h3>
+      <p>I created a custom PCB using <span class="keyword">KiCad</span> to interface with an <span class="keyword">OV7670</span> CMOS camera sensor module and an <span class="keyword">RP2040 Raspberry Pi Pico</span>.
+I developed firmware in <span class="keyword">C</span> for the <span class="keyword">Pico</span> to capture image data, working with time-sensitive communication and limited memory.
+Image data is streamed via serial to a <span class="keyword">Flask</span> server in <span class="keyword">Python</span>, which serves it to a <span class="keyword">JavaScript</span>-powered web interface rendering on an <span class="keyword">HTML Canvas</span>.
+This project is a blend of <span class="keyword">embedded electronics</span>, <span class="keyword">serial communication</span>, <span class="keyword">firmware development</span>, and <span class="keyword">full-stack development</span>.</p>
+
+      
+      <ul class="chips">
+        <li>RP2040 Pi Pico</li>
+        <li>C</li>
+        <li>CMake</li>
+        <li>HTML</li>
+        <li>JavaScript</li>
+        <li>HTML Canvas</li>
+        <li>KiCad</li>
+        <li>PCB Design</li>
+        <li>Python</li>
+        <li>Serial Communication</li>
+        <li>Full-Stack Development</li>
+      </ul>
+    </div>
+  </article>
+  <article class="project-card" id="card-cryptography-api">
+    <div class="project-thumbnail"><img src="/assets/Cryptography_api-Dct1sB3f.jpg" alt="RESTful Cryptography and Authentication API"></div>
+    <div class="project-info">
+      <h3>RESTful Cryptography and Authentication API</h3>
+      <p>In this university assignment, I created a series of API endpoints to manage user <span class="keyword">authentication and authorisation</span>, <span class="keyword">API keys</span>, <span class="keyword">Encryption</span>, <span class="keyword">Hashing</span>, and more.
+The API is implemented in <span class="keyword">C#</span> in <span class="keyword">ASP.NET Web API</span>, with <span class="keyword">Entity Framework</span> being used to implement the database.
+The API implements user creation and <span class="keyword">role-based authorisation</span>, <span class="keyword">SHA1 and SHA256 hashing and signing</span>, <span class="keyword">AES and RSA encryption</span>, and more.
+A <span class="keyword">C#</span> console client uses the remote API to implement its services locally.</p>
+
+      
+      <ul class="chips">
+        <li>C#</li>
+        <li>ASP.NET Web API</li>
+        <li>Entity Framework</li>
+        <li>SHA1 &amp; SHA256 Hashing and Signing</li>
+        <li>RSA and AES Encryption</li>
+        <li>Backend Development</li>
+        <li>Client-Server Architecture</li>
+      </ul>
+    </div>
+  </article>
+  <article class="project-card" id="card-tensorflowjs">
+    <div class="project-thumbnail"><img src="/assets/JS_image_fitter_thumbnail-BEiis_1s.jpg" alt="AI Image Fitter"></div>
+    <div class="project-info">
+      <h3>AI Image Fitter</h3>
+      <p>This web application demonstrates how a neural network can memorise an image by overfitting.
+Using <span class="keyword">TensorFlow.js</span> and <span class="keyword">JavaScript</span>, I train a model live in the browser on an image, approximating its RGBA values as a four-dimensional function.
+As the model learns, the output updates in real time on an <span class="keyword">HTML Canvas</span>, providing immediate visual feedback.
+It is a visually interesting example of front-end <span class="keyword">machine learning</span> in the browser.</p>
+
+      
+      <ul class="chips">
+        <li>Machine Learning</li>
+        <li>TensorFlow.js</li>
+        <li>HTML Canvas</li>
+        <li>JavaScript</li>
+        <li>Web Development</li>
+        <li>Image Processing</li>
+        <li>Real-Time Visualization</li>
+      </ul>
+    </div>
+  </article>
+  <article class="project-card" id="card-flying-game">
+    <div class="project-thumbnail"><img src="/assets/flying-game-thumbnail-PiNe_F2u.png" alt="Web-Based Flying Game"></div>
+    <div class="project-info">
+      <h3>Web-Based Flying Game</h3>
+      <p>In this project, I heavily used <span class="keyword">AI</span> to create a fun flight simulator with various aircraft and procedurally generated maps. The game runs entirely in the browser and uses <span class="keyword">Three.js</span>, <span class="keyword">TypeScript</span> and <span class="keyword">JavaScript</span>. It’s really fun to play, and you can connect a phone to enjoy it in <span class="keyword">VR</span> too! I’m still changing it here and there, and I may eventually release it.</p>
+
+      <a class="project-more" href="/project/flying-game/" aria-label="See more: Web-Based Flying Game">See more →</a>
+      <ul class="chips">
+        <li>AI-Assisted Development</li>
+        <li>TypeScript/JavaScript</li>
+        <li>Three.js</li>
+        <li>WebGL</li>
+        <li>GLSL</li>
+        <li>Game Development</li>
+        <li>Virtual Reality</li>
+        <li>Procedural Generation</li>
+      </ul>
+    </div>
+  </article>
+  <article class="project-card" id="card-root-runner">
+    <div class="project-thumbnail"><img src="/assets/Root_runner_thumbnail-DaV1vMWY.jpg" alt="Root Runner - Game Jam"></div>
+    <div class="project-info">
+      <h3>Root Runner - Game Jam</h3>
+      <p>Root Runner is a cute little <span class="keyword">Game Jam</span> entry in which you play as a flower racing against a clock to solve square root problems.
+The game was created in <span class="keyword">Unity</span> using <span class="keyword">C#</span>, with sprites designed in <span class="keyword">Krita</span> and animated using Unity’s rigged skeletal animator.
+The project was exported to <span class="keyword">WebGL</span>, allowing it to run directly in the browser without installation.</p>
+
+      
+      <ul class="chips">
+        <li>Unity</li>
+        <li>C#</li>
+        <li>Sprite Sheets</li>
+        <li>2D Skeletal Animation</li>
+        <li>Graphic Design</li>
+        <li>UX for Games</li>
+        <li>Rapid Prototyping</li>
+      </ul>
+    </div>
+  </article>
+  <article class="project-card" id="card-hsp">
+    <div class="project-thumbnail"><img src="/assets/HSP_thumbnail-CUdU_Il3.jpg" alt="Prototype Medical Volume Segmentation Tool"></div>
+    <div class="project-info">
+      <h3>Prototype Medical Volume Segmentation Tool</h3>
+      <p>For a university project I built a zero-footprint, browser-based tool for 3D medical image annotation.
+Users can load volumetric image data, view planar slices along different axes, and mark regions of interest using an intuitive, layer-based annotation interface.
+Rendering is done with <span class="keyword">HTML Canvas</span>, and user interactions are handled with <span class="keyword">JavaScript</span>.
+I also conducted a <span class="keyword">usability study</span> to evaluate how intuitive and effective the interface was, ensuring a user-centred design.</p>
+
+      
+      <ul class="chips">
+        <li>HTML</li>
+        <li>JavaScript</li>
+        <li>CSS</li>
+        <li>HTML Canvas</li>
+        <li>Project Management</li>
+        <li>Data Visualization</li>
+        <li>Usability Testing</li>
+        <li>Git</li>
+      </ul>
+    </div>
+  </article>
+  <article class="project-card" id="card-mnist">
+    <div class="project-thumbnail"><img src="/assets/Triple_MNIST_thumbnail-Bm9lDXF-.jpg" alt="Triple MNIST CNN"></div>
+    <div class="project-info">
+      <h3>Triple MNIST CNN</h3>
+      <p>This project explores the <span class="keyword">triple-MNIST dataset</span>, where the task is to recognise images containing three digits.
+I trained and fine-tuned <span class="keyword">convolutional neural networks</span> using <span class="keyword">TensorFlow</span> to achieve high accuracy and experimented with generative modelling by building a conditional deep-convolutional GAN (<span class="keyword">cdcGAN</span>) in <span class="keyword">PyTorch</span> to synthesise new images.
+The project required proficiency in <span class="keyword">data preprocessing</span>, <span class="keyword">deep learning architectures</span>, <span class="keyword">fine-tuning</span>, and <span class="keyword">regularisation</span>.</p>
+
+      
+      <ul class="chips">
+        <li>Google Colab</li>
+        <li>Deep Learning</li>
+        <li>GAN</li>
+        <li>CNN</li>
+        <li>TensorFlow</li>
+        <li>PyTorch</li>
+        <li>Regularisation</li>
+        <li>Data Preprocessing</li>
+        <li>Hyperparameter Tuning</li>
+        <li>Model Evaluation</li>
+      </ul>
+    </div>
+  </article>
+  <article class="project-card" id="card-boids">
+    <div class="project-thumbnail"><img src="/assets/Parallel_boid_sim_thumbnail-D9BoxSIS.jpg" alt="GPU And CPU Parallel Boid Simulations"></div>
+    <div class="project-info">
+      <h3>GPU And CPU Parallel Boid Simulations</h3>
+      <p>I implemented a <span class="keyword">flocking simulation</span> using two approaches: a multithreaded <span class="keyword">Rust</span> program for CPU parallelism and a <span class="keyword">GPU</span> version in <span class="keyword">CUDA/C++</span>.
+The <span class="keyword">Rust</span> implementation scales across CPU cores using <span class="keyword">multithreading</span>, while the CUDA version is optimised with <span class="keyword">shared memory</span> and <span class="keyword">memory tiling</span> to accelerate performance on the GPU.</p>
+
+      
+      <ul class="chips">
+        <li>OpenGL</li>
+        <li>CUDA</li>
+        <li>C++</li>
+        <li>Rust</li>
+        <li>Multithreading</li>
+        <li>GPU Programming</li>
+        <li>Shared Memory</li>
+        <li>Memory Tiling</li>
+        <li>Locks</li>
+        <li>Performance Optimisation</li>
+        <li>Simulation</li>
+      </ul>
+    </div>
+  </article>
+  <article class="project-card" id="card-minimax">
+    <div class="project-thumbnail"><img src="/assets/Minimax_thumbnail-haxxDmhc.jpg" alt="Minimax 4-in-a-row Bot"></div>
+    <div class="project-info">
+      <h3>Minimax 4-in-a-row Bot</h3>
+      <p>This is a little 4-in-a-row game in <span class="keyword">JavaScript</span> where you play on a variable-sized board against a bot.
+The bot uses the <span class="keyword">MiniMax algorithm</span> to determine the optimal move.</p>
+
+      
+      <ul class="chips">
+        <li>HTML</li>
+        <li>JavaScript</li>
+        <li>CSS</li>
+        <li>MiniMax</li>
+      </ul>
+    </div>
+  </article>
+  <article class="project-card" id="card-nand2tetris">
+    <div class="project-thumbnail"><img src="/assets/Nand2tetris_thumbnail-dR_33sFQ.jpg" alt="Nand2Tetris"></div>
+    <div class="project-info">
+      <h3>Nand2Tetris</h3>
+      <p><a href="https://www.nand2tetris.org/">Nand2Tetris</a> is a 12-project online course in <span class="keyword">computer architecture</span>, <span class="keyword">compilers</span>, and <span class="keyword">systems design</span>.
+You begin by piecing together logic gates to create chips in a <span class="keyword">hardware description language</span>, then combining increasingly complex chips to construct a 16-bit computer.
+From there, you create an assembler, and a two-stage compiler for a <span class="keyword">C-like language</span> called 'Jack', both of which I implemented in <span class="keyword">C#</span>.
+For the final project, I wrote and compiled a drawing application to run on the computer.
+It's a great course for deepening understanding and developing <span class="keyword">abstraction and system design</span> skills.</p>
+
+      
+      <ul class="chips">
+        <li>C#</li>
+        <li>Compilers and Assemblers</li>
+        <li>Computer Architecture</li>
+        <li>VHDL</li>
+        <li>C-like language</li>
+        <li>Assembly</li>
+      </ul>
+    </div>
+  </article>
+  <article class="project-card" id="card-this-site">
+    <div class="project-thumbnail"><img src="/assets/This-site-CI3lAodd.jpg" alt="This Website!"></div>
+    <div class="project-info">
+      <h3>This Website!</h3>
+      <p>I sketched the original layout in <span class="keyword">Figma</span> and built this portfolio by hand with <span class="keyword">HTML</span>, <span class="keyword">CSS</span>, and <span class="keyword">JavaScript</span>.
+Each time I added a project, I had to update both the project list and the index in the footer.</p>
+<p>I used <span class="keyword">AI</span> to help refresh the design and automate those updates.
+Now I write each project in Markdown and <span class="keyword">YAML</span>, and a custom <span class="keyword">Vite</span> plugin generates the cards and footer index at build time.
+I host the finished site on <span class="keyword">GitHub Pages</span>, where visitors can browse every project even with JavaScript disabled.</p>
+
+      
+      <ul class="chips">
+        <li>HTML</li>
+        <li>JavaScript</li>
+        <li>CSS</li>
+        <li>YAML</li>
+        <li>Vite</li>
+        <li>Figma</li>
+        <li>GitHub Pages</li>
+        <li>Responsive Web Design</li>
+        <li>DNS</li>
+      </ul>
+    </div>
+  </article>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <h2>Project index</h2>
+      <nav aria-label="Project index">
+        <a href="#card-ov7670">OV7670 Powered Camera And Web Interface</a>
+          <a href="#card-cryptography-api">RESTful Cryptography and Authentication API</a>
+          <a href="#card-tensorflowjs">AI Image Fitter</a>
+          <a href="#card-flying-game">Web-Based Flying Game</a>
+          <a href="#card-root-runner">Root Runner - Game Jam</a>
+          <a href="#card-hsp">Prototype Medical Volume Segmentation Tool</a>
+          <a href="#card-mnist">Triple MNIST CNN</a>
+          <a href="#card-boids">GPU And CPU Parallel Boid Simulations</a>
+          <a href="#card-minimax">Minimax 4 In A Row Bot</a>
+          <a href="#card-nand2tetris">Nand2Tetris</a>
+          <a href="/index.html">This Site</a>
+      </nav>
+      <div class="credits">
+        <span>© 2027 David Cain · BSc (Hons) Computer Science</span>
+        <a href="https://www.linkedin.com/in/david-cain-811a81259">LinkedIn</a>
+        <a>Download CV (PDF)</a>
+        <a href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
