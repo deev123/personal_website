@@ -1,4 +1,4 @@
-import { readFileSync, readdirSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { resolve } from 'node:path';
 import MarkdownIt from 'markdown-it';
 import { parse } from 'yaml';
@@ -13,32 +13,45 @@ const escape = markdown.utils.escapeHtml;
 markdown.renderer.rules.strong_open = () => '<span class="keyword">';
 markdown.renderer.rules.strong_close = () => '</span>';
 
+function text(value) {
+    return typeof value === 'string' ? value.trim() : '';
+}
+
+function availableMedia(value) {
+    const name = text(value);
+    return name && statSync(resolve('media', name), { throwIfNoEntry: false })?.isFile()
+        ? name : '';
+}
+
 function loadProject(file) {
     const source = readFileSync(resolve(projectsDir, file), 'utf8');
-
-    // Each file starts with YAML metadata between two lines of --- (front matter).
-    // match[0] includes the delimiters. match[1] contains just the YAML.
-    // The optional \r lets the pattern handle Windows and Unix line endings.
-    const match = source.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n/);
-    if (!match) throw new Error(`${file}: missing YAML front matter`);
-
-    // Turn the YAML into a JavaScript object and flag missing data before rendering.
-    const project = parse(match[1]);
-    const { title, image, video, technologies } = project ?? {};
-    if (!title || Boolean(image) === Boolean(video) || !Array.isArray(technologies)) {
-        throw new Error(`${file}: expected title, either image or video, and technologies`);
-    }
-    const media = image || video;
-    if (!existsSync(resolve('media', media))) {
-        throw new Error(`${file}: missing media/${media}`);
+    const match = source.match(/^---\r?\n([\s\S]*?)(?<=\n)---(?:\r?\n|$)/);
+    let project = {};
+    let body = source;
+    if (match) {
+        body = source.slice(match[0].length);
+        try {
+            project = parse(match[1]) ?? {};
+        } catch {
+            console.warn(`Skipping ${file} due to invalid YAML`);
+            return null;
+        }
     }
 
+    const title = text(project.title);
+    const video = availableMedia(project.video);
+    const image = availableMedia(project.image);
+    const description = markdown.render(body);
+    if (!title && !description && !video && !image) return null;
+
+    const slug = file.slice(0, -3);
     return {
-        ...project,
-        // Keep existing anchors. Without an explicit ID, boids.md becomes card-boids.
-        id: project.id ?? `card-${file.slice(0, -3)}`,
-        // Skip the entire front matter block and convert the remaining Markdown to HTML.
-        description: markdown.render(source.slice(match[0].length))
+        id: text(project.id) || `card-${slug}`,
+        title: title || slug.replace(/[-_]+/g, ' '),
+        video, image, description,
+        technologies: Array.isArray(project.technologies) ? project.technologies : [],
+        footerTitle: text(project.footerTitle) || undefined,
+        footerHref: text(project.footerHref) || undefined
     };
 }
 
@@ -47,17 +60,15 @@ function loadProject(file) {
 function renderCard({ id, title, image, video, description, technologies }) {
     const thumbnail = video
         ? `<video src="/media/${escape(video)}" aria-label="${escape(title)}" preload="metadata" muted controls playsinline></video>`
-        : `<img src="/media/${escape(image)}" alt="${escape(title)}">`;
+        : `<img src="/media/${escape(image || 'project-placeholder.svg')}" alt="${image ? escape(title) : ''}">`;
     return `<article class="project-card" id="${escape(id)}">
-    <div class="project-thumbnail">
-      ${thumbnail}
-    </div>
+    <div class="project-thumbnail">${thumbnail}</div>
     <div class="project-info">
       <h3>${escape(title)}</h3>
       ${description}
-      <ul class="chips">
+      ${technologies.length ? `<ul class="chips">
         ${technologies.map(tag => `<li>${escape(String(tag))}</li>`).join('\n        ')}
-      </ul>
+      </ul>` : ''}
     </div>
   </article>`;
 }
@@ -78,7 +89,8 @@ export function renderProjects(html) {
     const projects = readdirSync(projectsDir)
         .filter(file => file.endsWith('.md'))
         .sort((a, b) => rank(a) - rank(b))
-        .map(loadProject);
+        .map(loadProject)
+        .filter(Boolean);
     // Render the same sorted list twice to keep cards and footer links in sync.
     return html
         .replace('<!-- PROJECT_CARDS -->', () => projects.map(renderCard).join('\n  '))
