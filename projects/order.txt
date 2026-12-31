@@ -1,4 +1,5 @@
 ov7670.md
+smart-bulb-controller.md
 cryptography-api.md
 tensorflowjs.md
 flying-game.md
