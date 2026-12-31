@@ -222,3 +222,25 @@ footer nav a { display: block; padding: 4px 0; break-inside: avoid; }
     header:has(#header-content:not(.menu-ready)) + .header-spacer { display: none; }
     #header-content:not(.menu-ready) { flex-direction: column; height: auto; padding: 8px 0 12px; }
 }
+
+/* Project detail pages */
+.detail-header { position: static; }
+.detail-header .wrap { min-height: 78px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+.project-detail { max-width: 860px; padding: 54px 0 70px; }
+.project-detail h1 { margin-top: 30px; font-size: clamp(38px, 5vw, 64px); }
+.detail-copy { max-width: 75ch; font-size: 18px; overflow-wrap: anywhere; }
+.detail-copy h2, .detail-copy h3 { margin-top: 36px; }
+.detail-copy :is(img, video) { display: block; max-width: 100%; height: auto; border-radius: 12px; }
+.detail-copy table { width: 100%; border-collapse: collapse; margin: 24px 0; }
+.detail-copy th, .detail-copy td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; }
+.detail-copy summary { cursor: pointer; color: var(--highlight); font-weight: 600; }
+.project-info .chips { margin-top: 32px; }
+.project-more {
+    display: inline-block;
+    justify-self: start;
+    margin-top: 12px;
+}
+@media (max-width: 800px) {
+    .project-more { margin-top: 0; }
+    .project-info .chips { margin-top: 8px; }
+}
