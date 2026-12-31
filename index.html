@@ -30,7 +30,7 @@
         <h1 id="hello">Hi, I’m <span>David.</span></h1>
         <p>I’m an embedded software systems engineer with nearly two years of industry experience.</p>
         <p>This site is a portfolio of some of my projects.</p>
-        <p>I love learning new things, and I often use little projects to teach myself something new, whether embedded programming, AI, or a new language. I hope you find these projects as interesting as I do.</p>
+        <p>I love learning new things, and I often use little projects to teach myself something new, whether embedded programming, machine learning, or a new language. I hope you find these projects as interesting as I do.</p>
       </div>
       <img src="/assets/profile_pic-IcJ9hpys.jpeg" alt="David Cain">
     </section>
@@ -60,6 +60,28 @@ This project is a blend of <span class="keyword">embedded electronics</span>, <s
         <li>Python</li>
         <li>Serial Communication</li>
         <li>Full-Stack Development</li>
+      </ul>
+    </div>
+  </article>
+  <article class="project-card" id="card-smart-bulb-controller">
+    <div class="project-thumbnail"><img src="/assets/bulb-controller-wood-table-DuYgTR3G.jpg" alt="Smart Bulb Controller"></div>
+    <div class="project-info">
+      <h3>Smart Bulb Controller</h3>
+      <p>I built an embedded smart bulb controller designed to locally operate a TL13E 2.4 GHz smart bulb in an environment with only 5 GHz Wi-Fi, such as rented accommodation.</p>
+<p>The <span class="keyword">ESP32-C5</span> dev board with a built-in display synchronises its <span class="keyword">RTC</span> with an <span class="keyword">SNTP</span> server before switching to a local 2.4 GHz access point, providing time synchronisation and local bulb control without requiring internet connectivity from then on. <span class="keyword">Wi-Fi</span> transmission power is tuned for room-only coverage, with a hidden SSID to minimise network clutter.</p>
+
+      
+      <ul class="chips">
+        <li>ESP32-C5</li>
+        <li>C</li>
+        <li>ESP-IDF</li>
+        <li>AI Assisted Development</li>
+        <li>Wi-Fi</li>
+        <li>SNTP</li>
+        <li>RTC</li>
+        <li>IoT</li>
+        <li>LCD</li>
+        <li>UI/UX</li>
       </ul>
     </div>
   </article>
@@ -282,6 +304,7 @@ I host the finished site on <span class="keyword">GitHub Pages</span>, where vis
       <h2>Project index</h2>
       <nav aria-label="Project index">
         <a href="#card-ov7670">OV7670 Powered Camera And Web Interface</a>
+          <a href="#card-smart-bulb-controller">Smart Bulb Controller</a>
           <a href="#card-cryptography-api">RESTful Cryptography and Authentication API</a>
           <a href="#card-tensorflowjs">AI Image Fitter</a>
           <a href="#card-flying-game">Web-Based Flying Game</a>
